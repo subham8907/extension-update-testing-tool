@@ -49,6 +49,18 @@ app.get(
 );
 
 app.get(
+  "/extension.xpi",
+  utils.requireExtensionMiddleware,
+  require("./routes/extension-xpi")
+);
+
+app.get(
+  "/updates.json",
+  utils.requireExtensionMiddleware,
+  require("./routes/updates-json")
+);
+
+app.get(
   "/policy.mobileconfig",
   utils.requireExtensionMiddleware,
   require("./routes/policy")

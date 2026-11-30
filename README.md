@@ -1,6 +1,6 @@
 # Extension Update Testing Tool
 
-The Extension Update Testing Tool is a local extension update server that can be used for testing updates to Chrome Extensions during local development, including permission grants.
+The Extension Update Testing Tool is a local extension update server that can be used for testing updates to Chrome Extensions during local development, including permission grants. It can also serve the same extension as a Firefox add-on.
 
 ![Screenshot of Extension Update Testing Tool](/docs/screenshot.png)
 
@@ -28,6 +28,17 @@ It is particularly useful for (but not limited to) migrations to Manifest V3, si
 1. Follow the instructions to install the extension.
 1. Drag an updated extension to the page, making sure to update the version field in the manifest.json file.
 1. Click "Update" at chrome://extensions to see the extension update.
+
+### Firefox
+
+Every upload is also packaged as a Firefox add-on (`/extension.xpi`) with a matching update manifest (`/updates.json`). The tool sets `browser_specific_settings.gecko.update_url` in the add-on's manifest, and keeps any `gecko.id` you declare (otherwise it generates one from the Chrome extension ID).
+
+The add-on is not signed, so you need Firefox Developer Edition, Nightly or ESR:
+
+1. At about:config, set `xpinstall.signatures.required` to `false`.
+1. At about:config, set `extensions.checkUpdateSecurity` to `false` so updates can be fetched over http.
+1. Open http://localhost:8080 in Firefox and click "Install Firefox Add-on".
+1. After uploading a new version, go to about:addons, click the gear icon and choose "Check for Updates".
 
 ## Advanced Configuration
 

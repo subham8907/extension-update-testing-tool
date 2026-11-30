@@ -24,6 +24,7 @@ module.exports = (_, res) => {
         ? {
             serving: true,
             id: extension.id,
+            geckoId: extension.geckoId,
             name: extension.name,
             version: extension.version
           }

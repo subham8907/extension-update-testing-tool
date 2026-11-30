@@ -64,6 +64,17 @@ limitations under the License. -->
             <li>Drag and drop the file on to the chrome://extensions page.</li>
           </ol>
         </details>
+        <details>
+          <summary>Install in Firefox</summary>
+          <p>Firefox only installs unsigned add-ons in <a href="https://www.mozilla.org/firefox/developer/" target="_blank">Developer Edition</a>, <a href="https://www.mozilla.org/firefox/channel/desktop/#nightly" target="_blank">Nightly</a> or ESR.</p>
+          <ol>
+            <li>At about:config, set <code>xpinstall.signatures.required</code> to <code>false</code>.</li>
+            <li>At about:config, set <code>extensions.checkUpdateSecurity</code> to <code>false</code> so updates can be fetched over http.</li>
+            <li>Open this page in Firefox and install the add-on (ID: <code id="gecko-id"></code>):</li>
+          </ol>
+          <a href="/extension.xpi"><button>Install Firefox Add-on</button></a>
+          <p><em>Hint: To update, drag a new version here, then at about:addons click the gear icon and choose "Check for Updates".</em></p>
+        </details>
         <p><em>Hint: To update the extension, simply enable Developer Mode at chrome://extensions and press "Update" after dragging a new extension here. You must increase the version number for Chrome to update the extension.</em></p>
       </section>
     </div>

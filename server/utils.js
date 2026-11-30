@@ -15,6 +15,7 @@
 const { readFile, writeFile, rm, mkdir } = require("fs/promises");
 
 const crx = require("./crx");
+const xpi = require("./xpi");
 const state = require("./state");
 
 /**
@@ -101,13 +102,37 @@ module.exports.makeUploadHandler = function (unpack) {
       return respondWithError(res, e, "Unable to write crx to disk.");
     }
 
-    state.setExtension(id, manifest.name, manifest.version);
+    // Build a Firefox add-on from the same sources, with a Firefox-specific
+    // manifest. If no gecko ID is declared, derive a stable one from the
+    // Chrome extension ID.
+    const firefoxManifest = xpi.firefoxManifest(
+      manifest,
+      `${id}@extension-update-testing-tool`,
+      `http://${req.hostname}:${state.PORT}/updates.json`
+    );
+    const geckoId = firefoxManifest.browser_specific_settings.gecko.id;
+    let xpiHash;
+
+    try {
+      await writeFile(
+        "tmp/unpacked/manifest.json",
+        JSON.stringify(firefoxManifest)
+      );
+      const result = await xpi.createXpi("tmp/unpacked");
+      xpiHash = result.hash;
+      await writeFile("tmp/extension.xpi", result.packed);
+    } catch (e) {
+      return respondWithError(res, e, "Unable to generate Firefox add-on.");
+    }
+
+    state.setExtension(id, manifest.name, manifest.version, geckoId, xpiHash);
 
     res.setHeader("Content-Type", "application/json");
     res.send(
       JSON.stringify({
         success: true,
         id,
+        geckoId,
         name: manifest.name,
         version: manifest.version
       })

@@ -15,6 +15,8 @@
 let _lastExtensionId;
 let _lastExtensionName;
 let _lastExtensionVersion;
+let _lastGeckoId;
+let _lastXpiHash;
 
 module.exports.PORT = process.env.PORT ? parseInt(process.env.PORT) : 8080;
 
@@ -24,11 +26,15 @@ module.exports.PORT = process.env.PORT ? parseInt(process.env.PORT) : 8080;
  *
  * @param {*} id ID of the extension.
  * @param {*} version Value of the version field in the extension manifest.
+ * @param {*} geckoId Firefox add-on ID used in the generated .xpi.
+ * @param {*} xpiHash SHA-256 hash of the generated .xpi, e.g "sha256:...".
  */
-module.exports.setExtension = function (id, name, version) {
+module.exports.setExtension = function (id, name, version, geckoId, xpiHash) {
   _lastExtensionId = id;
   _lastExtensionName = name;
   _lastExtensionVersion = version;
+  _lastGeckoId = geckoId;
+  _lastXpiHash = xpiHash;
 };
 
 /**
@@ -41,6 +47,8 @@ module.exports.getExtension = function () {
   return {
     id: _lastExtensionId,
     name: _lastExtensionName,
-    version: _lastExtensionVersion
+    version: _lastExtensionVersion,
+    geckoId: _lastGeckoId,
+    xpiHash: _lastXpiHash
   };
 };

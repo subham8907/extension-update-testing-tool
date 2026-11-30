@@ -19,6 +19,7 @@ const DOWNLOAD_BUTTON = document.getElementById("download");
 const INSTRUCTIONS_SECTION = document.getElementById("instructions");
 const WINDOWS_POLICY_ID = document.getElementById("windows-policy-id");
 const WINDOWS_POLICY_HOST = document.getElementById("windows-policy-host");
+const GECKO_ID = document.getElementById("gecko-id");
 
 let uploaded = false;
 
@@ -60,18 +61,19 @@ async function onUploadFinished(response) {
   const data = await response.json();
 
   if (data.success) {
-    showDownloadInstructions(data.id, data.name, data.version);
+    showDownloadInstructions(data.id, data.name, data.version, data.geckoId);
   } else {
     STATUS_ELEMENT.innerText = data.message;
   }
 }
 
-function showDownloadInstructions(id, name, version) {
+function showDownloadInstructions(id, name, version, geckoId) {
   STATUS_ELEMENT.innerText = `Serving "${name}" version ${version}...`;
   INSTRUCTIONS_SECTION.removeAttribute("data-disabled");
 
   WINDOWS_POLICY_ID.innerText = id;
   WINDOWS_POLICY_HOST.innerText = window.location.origin;
+  GECKO_ID.innerText = geckoId;
 }
 
 async function onDownload(event) {
@@ -124,7 +126,12 @@ fetch("/status")
   .then((response) => {
     // If the user has already uploaded an extension
     if (response.serving) {
-      showDownloadInstructions(response.id, response.name, response.version);
+      showDownloadInstructions(
+        response.id,
+        response.name,
+        response.version,
+        response.geckoId
+      );
     } else {
       STATUS_ELEMENT.innerText = "Upload an extension to get started.";
       INSTRUCTIONS_SECTION.setAttribute("data-disabled", true);
